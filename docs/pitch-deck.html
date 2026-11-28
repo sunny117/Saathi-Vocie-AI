@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saathi — Pitch Deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; color: #1c1a17; }
+  section { width: 13.333in; height: 7.5in; padding: 0.6in 0.8in; background: #fff8ee;
+    page-break-after: always; overflow: hidden; position: relative; }
+  h1 { font-size: 54pt; margin: 1.2in 0 0.1in; color: #b4451f; }
+  h2 { font-size: 30pt; margin: 0 0 0.25in; color: #b4451f; }
+  p, li { font-size: 17pt; line-height: 1.4; margin: 0 0 0.12in; }
+  ul { margin: 0; padding-left: 0.35in; }
+  .lead { font-size: 22pt; }
+  .small { font-size: 13pt; color: #5b5348; }
+  .cols { display: flex; gap: 0.5in; }
+  .cols > div { flex: 1; }
+  h3 { font-size: 19pt; margin: 0 0 0.1in; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { font-size: 14.5pt; text-align: left; vertical-align: top; padding: 0.07in 0.12in; border-bottom: 1px solid #d8c8ae; }
+  th { color: #b4451f; }
+  .tight p, .tight li { font-size: 15pt; margin-bottom: 0.08in; } .tight h3 { font-size: 17pt; } .tight td, .tight th { font-size: 13pt; }
+  .n { position: absolute; right: 0.8in; bottom: 0.4in; font-size: 11pt; color: #5b5348; }
+</style>
+</head>
+<body>
+
+<section>
+  <h1>Saathi · సాథీ</h1>
+  <p class="lead"><b>A Telugu voice-first assistant that lets elderly people use their phone by talking.</b></p>
+  <p class="lead">Your phone. Your language. Your independence.</p>
+  <p>&nbsp;</p>
+  <p>Round 2 prototype · Team: [TEAM NAME]</p>
+  <p>Code: [GITHUB LINK] · Demo video: [YOUTUBE LINK]</p>
+  <p class="n">1</p>
+</section>
+
+<section>
+  <h2>1. The problem</h2>
+  <p class="lead">Many elderly Telugu speakers own a smartphone but cannot use it on their own.</p>
+  <ul>
+    <li><b>Who:</b> people aged 60 and above in Telangana and Andhra Pradesh who use a phone for basic communication.</li>
+    <li><b>What goes wrong:</b> small text, English notifications, typing, and moving between apps. A bank SMS or a WhatsApp message from a grandchild often goes unread until someone helps.</li>
+    <li><b>How often:</b> every day, each time a message arrives, a call must be made, or a tablet must be remembered.</li>
+    <li><b>The cost:</b> they depend on children and neighbours for routine tasks. Those living alone, or with children in other cities or abroad, simply go without.</li>
+  </ul>
+  <p>Another app with buttons and menus does not help someone who struggles with buttons and menus. Speaking in their own language does.</p>
+  <p class="n">2</p>
+</section>
+
+<section>
+  <h2>2. The solution: talk to your phone in Telugu</h2>
+  <p class="lead">One large microphone button. The user speaks naturally; Saathi acts and answers aloud in Telugu.</p>
+  <table>
+    <tr><th>The user says</th><th>Saathi does</th></tr>
+    <tr><td>"Naaku WhatsApp messages chaduvu"</td><td>Says how many messages arrived and from whom, then reads them aloud one by one.</td></tr>
+    <tr><td>"Bank message explain cheyyi"</td><td>Explains an English message in simple Telugu, keeping amounts, dates and names exact.</td></tr>
+    <tr><td>"Amma ki call cheyyi"</td><td>Finds the contact, asks "అమ్మ కి కాల్ చేయాలా?", and calls only after a yes.</td></tr>
+    <tr><td>"Repu morning 8 ki tablet gurthu cheyyi"</td><td>Repeats the time back, saves the reminder, and speaks it at the set time.</td></tr>
+  </table>
+  <p>&nbsp;</p>
+  <ul>
+    <li><b>Understands real speech:</b> Telugu, romanised Telugu and Telugu-English mixes, with no language picker.</li>
+    <li><b>Safe by design:</b> confirms before every call, asks which person when two contacts share a name, asks again when it did not hear clearly, and never claims an action it did not do.</li>
+  </ul>
+  <p class="n">3</p>
+</section>
+
+<section>
+  <h2>What the prototype does today</h2>
+  <div class="cols">
+    <div>
+      <h3>Working now</h3>
+      <ul>
+        <li>Telugu speech recognition and spoken replies in the browser.</li>
+        <li>All seven intents: read messages, explain message, make call, create, list and cancel reminders, general question.</li>
+        <li>Reminders are saved and spoken at the set time.</li>
+        <li>Confirmation, clarification, cancel, repeat, silence and low-confidence handling.</li>
+        <li>Adjustable text size and speech speed; typing and large buttons as a fallback.</li>
+        <li>Starts with one command (<b>docker compose up</b>) and needs no keys.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Simulated in this round</h3>
+      <ul>
+        <li>The inbox, the contact list and the phone call use sample data, labelled on screen. A web page cannot read a phone's notifications or place calls.</li>
+      </ul>
+      <h3>Built at the finale</h3>
+      <ul>
+        <li>Native Android app: real notification access, contacts, calling and alarm scheduling.</li>
+        <li>Reminders that fire when the app is closed.</li>
+        <li>Testing with elderly users across Telangana, Coastal Andhra and Rayalaseema accents.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="n">4</p>
+</section>
+
+<section>
+  <h2>3. Who it is for, and how many</h2>
+  <div class="cols">
+    <div>
+      <h3>Users</h3>
+      <ul>
+        <li><b>Primary:</b> Telugu speakers aged 60 to 80 with a smartphone and basic experience, who struggle with typing, small text and English.</li>
+        <li><b>Buyer and installer:</b> their adult children, often in another city or country, who today act as remote tech support.</li>
+        <li><b>Also benefit:</b> caregivers, and low-literacy adults of any age.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Size of the need</h3>
+      <ul>
+        <li>About 10 million people aged 60+ live in Andhra Pradesh and Telangana (roughly 12% and 11% of each state's population, per Government of India population projections for 2021).</li>
+        <li>If one in four uses a smartphone (our assumption), that is about 2.5 million people who could use Saathi today, and the share grows each year.</li>
+        <li><b>First target:</b> 10,000 users in year one.</li>
+        <li><b>Later:</b> the same design works for other Indian languages.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="n">5</p>
+</section>
+
+<section class="tight">
+  <h2>4. What it depends on</h2>
+  <table>
+    <tr><th>Need</th><th>Prototype uses</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Telugu speech-to-text</td><td>The browser's built-in speech recognition (Chrome, Edge). Free, no key.</td>
+      <td>Android's on-device recogniser in the app; Bhashini (Government of India) or AI4Bharat open Telugu models as alternatives. The text box and buttons always work.</td></tr>
+    <tr><td>Telugu text-to-speech</td><td>The browser's built-in Telugu voice. Free, no key.</td>
+      <td>Android's on-device Telugu voice, which works offline. Every reply is also shown as large text.</td></tr>
+    <tr><td>Understanding the request</td><td>Our own rule-based matcher for the seven core intents. Runs on the device, free, works offline.</td>
+      <td>Nothing external to fail. This is the default path, not the backup.</td></tr>
+    <tr><td>AI model (optional)</td><td>Anthropic Claude, only for requests the matcher does not recognise and for live message explanations.</td>
+      <td>The app keeps working without it and says "AI key not set". The model sits behind one server route, so it can be swapped for a cheaper or open model.</td></tr>
+    <tr><td>Hosting</td><td>One small Docker container, no database.</td><td>Runs on any low-cost host.</td></tr>
+  </table>
+  <p style="margin-top:0.2in"><b>Cost control:</b> the common requests (messages, calls, reminders) never touch a paid service. The AI model only returns a structured intent, which our code checks against a fixed list before anything happens, so it cannot take actions on its own.</p>
+  <p class="n">6</p>
+</section>
+
+<section class="tight">
+  <h2>5. Launch plan</h2>
+  <div class="cols">
+    <div>
+      <h3>Step 1 · Pilot (weeks 1 to 4)</h3>
+      <ul>
+        <li>50 to 100 elderly users in Hyderabad and one Andhra Pradesh town, recruited through our own families, senior citizens' associations and apartment communities.</li>
+        <li>We set it up in person and watch where they get stuck.</li>
+      </ul>
+      <h3>Step 2 · First 10,000 users</h3>
+      <ul>
+        <li><b>Reach the children, not the parents:</b> "Set up Saathi on Amma's phone" shared in family WhatsApp groups and Telugu communities abroad.</li>
+        <li>Short Telugu demo videos on YouTube and WhatsApp.</li>
+        <li>Clinics and pharmacies, where the tablet reminder is the hook.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Step 3 · Grow</h3>
+      <ul>
+        <li>Free core app. A paid family plan later lets children add reminders remotely and see that a parent is active.</li>
+        <li>Add Hindi, Tamil and Kannada using the same design.</li>
+      </ul>
+      <h3>How we will know it works</h3>
+      <ul>
+        <li>At least 80% of supported tasks completed without help.</li>
+        <li>Regular weekly use after four weeks.</li>
+        <li>Fewer "can you help me with my phone" calls, as reported by families.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="n">7</p>
+</section>
+
+<section>
+  <h2>The main risk, and how we handle it</h2>
+  <p class="lead">Telugu speech recognition can struggle with regional accents, background noise, older voices and mixed Telugu-English.</p>
+  <ul>
+    <li><b>Never act on a guess:</b> Saathi shows what it heard, asks again when unsure, and confirms before every call.</li>
+    <li><b>Always a way forward:</b> large yes and no buttons, a repeat button, and a cancel word at every step.</li>
+    <li><b>Test with real users:</b> the pilot covers Telangana, Coastal Andhra and Rayalaseema speakers, and we tune the matcher on what they actually say.</li>
+    <li><b>Privacy:</b> messages and contacts stay on the phone. Text goes to the AI model only when the user asks for a message to be explained, or says something the matcher cannot handle. In the prototype, the browser's speech service processes the audio.</li>
+  </ul>
+  <p>&nbsp;</p>
+  <p class="lead"><b>Saathi helps elderly people stay connected and independent, in their own language.</b></p>
+  <p class="n">8</p>
+</section>
+
+</body>
+</html>
