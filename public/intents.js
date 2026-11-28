@@ -39,7 +39,7 @@
   const FILLER_STEMS = [...REM, ...MINUTES, ...AM, ...NOON, ...PM, ...TOMORROW, ...DAY_AFTER,
     ...words(['ganta', 'గంట', 'today', 'eeroju', 'ఈరోజు'])];
   const FILLER = new Set(words(['cheyyi', 'cheyi', 'చెయ్యి', 'చేయి', 'చెయ్', 'pettu', 'పెట్టు', 'ki', 'ku', 'కి', 'కు', 'lo', 'లో',
-    'ani', 'అని', 'naaku', 'naku', 'నాకు', 'oka', 'ఒక', 'am', 'pm', 'min']));
+    'ani', 'అని', 'naaku', 'naku', 'నాకు', 'oka', 'okka', 'ఒక', 'ఒక్క', 'am', 'pm', 'min']));
 
   // Returns { at: epoch ms or null, task: string }.
   function parseReminder(toks, now) {
@@ -55,7 +55,9 @@
     const task = toks.filter((tk, i) => i !== nIdx && !FILLER.has(tk) && !FILLER_STEMS.some((s) => tk.startsWith(s))).join(' ');
 
     let at = null;
-    if (n !== null && (hasStem(toks, MINUTES) || toks.includes('min'))) {
+    const inMinutes = hasStem(toks, MINUTES) || toks.includes('min');
+    if (inMinutes && n === null) n = 1;             // "okka nimisham lo" / "ఒక్క నిమిషంలో"
+    if (inMinutes) {
       at = now + n * 60000;                          // "2 minutes lo"
     } else if (n !== null && n <= 23 && mins <= 59) {
       const pm = hasStem(toks, PM) || toks.includes('pm') || (hasStem(toks, NOON) && n !== 12);
@@ -147,6 +149,9 @@
     assert.deepEqual([r.at, r.task], [at(2026, 10, 29, 8, 0), 'టాబ్లెట్ తీసుకోవాలని']);
     r = detect('2 minutes lo tablet gurthu cheyyi', now);
     assert.deepEqual([r.at, r.task], [now + 120000, 'tablet']);
+    r = detect('ఒక్క నిమిషంలో ట్యాబ్లెట్ గుర్తుచేయి.', now);                                  // as heard in the demo recording
+    assert.deepEqual([r.at, r.task], [now + 60000, 'ట్యాబ్లెట్']);
+    assert.equal(detect('oka nimisham lo tablet gurthu cheyyi', now).at, now + 60000);
     assert.equal(detect('8 ki walking gurthu cheyyi', now).at, at(2026, 10, 28, 20, 0));       // 8 passed -> 8pm
     assert.equal(detect('sayantram 6:30 ki tea gurthu cheyyi', now).at, at(2026, 10, 28, 18, 30));
     assert.equal(detect('2 ki tablet gurthu cheyyi', now).at, at(2026, 10, 29, 2, 0));        // 2am and 2pm both passed
