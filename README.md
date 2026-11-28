@@ -9,6 +9,8 @@ romanised Telugu and Telugu-English mixes, and always asks before it acts.
 This is the round 2 prototype: a web app that demonstrates the full voice flows. The final product is an
 Android app.
 
+**Demo video:** https://youtu.be/qgP3Eq5DLU4
+
 **Live demo:** https://sunny117.github.io/Saathi-Vocie-AI/ (static build: voice, messages, calls and reminders work; the optional LLM features are off)
 
 ## Run
